@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>You are special!</title>
+    <style>
+        :root {
+            --primary-pink: #ff4d94;
+            --bg-dark: #0b0b0b;
+            --card-bg: #1a1a1a;
+            --text-gray: #b0b0b0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: white;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .screen {
+            display: none;
+            width: 90%;
+            max-width: 400px;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Avatar Styling */
+        .avatar-circle {
+            width: 100px;
+            height: 100px;
+            background: #2d1a2d;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 50px;
+            border: 2px solid var(--primary-pink);
+        }
+
+        h1 { font-size: 1.8rem; margin-bottom: 10px; }
+        p { color: var(--text-gray); margin-bottom: 30px; }
+
+        /* Progress Bar */
+        .progress-container {
+            width: 100%;
+            background: #333;
+            border-radius: 20px;
+            height: 12px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        #progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #ff4d94, #ff0066);
+            transition: width 0.1s linear;
+        }
+
+        #warning {
+            color: #ffcc00;
+            font-weight: bold;
+            font-size: 0.9rem;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        /* Reveal Items */
+        .reveal-list { margin: 20px 0; }
+
+        .reveal-item {
+            background: var(--card-bg);
+            margin: 12px 0;
+            padding: 18px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid #333;
+        }
+
+        .reveal-item span { display: none; margin-left: 10px; }
+        .revealed { background: #2d2d2d; border-color: var(--primary-pink); }
+        .revealed span { display: inline; animation: fadeIn 0.5s; }
+        .revealed .heart-icon { color: var(--primary-pink); }
+
+        /* Buttons */
+        .btn {
+            background: transparent;
+            border: 2px solid var(--primary-pink);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover { background: var(--primary-pink); }
+
+        #see-more { opacity: 0; pointer-events: none; margin-top: 20px; }
+
+        /* Final Letter */
+        .letter-box {
+            background: #fff0f5;
+            color: #333;
+            padding: 25px;
+            border-radius: 10px;
+            position: relative;
+            text-align: left;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .letter-box::before {
+            content: "❤️";
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="screen1" class="screen active">
+        <div class="avatar-circle">😊</div>
+        <h1>Hey Beautiful</h1>
+        <p>Do you even know how cute you are?</p>
+        <button class="btn" onclick="startMeter()">Open My Heart</button>
+    </div>
+
+    <div id="screen2" class="screen">
+        <h2 id="meter-text">Measuring your cuteness...</h2>
+        <div class="progress-container">
+            <div id="progress-bar"></div>
+        </div>
+        <p id="percentage" style="font-size: 1.5rem; font-weight: bold;">0%</p>
+        <p id="warning">⚠️ WARNING: TOO CUTE TO HANDLE</p>
+    </div>
+
+    <div id="screen3" class="screen">
+        <div style="font-size: 50px; margin-bottom: 10px;">💖</div>
+        <h2 style="margin: 0;">Just for you</h2>
+        <p>Tap each heart to reveal</p>
+        <div class="reveal-list">
+            <div class="reveal-item" onclick="revealText(this)"><span class="heart-icon">❤️</span> <span>You look adorable</span></div>
+            <div class="reveal-item" onclick="revealText(this)"><span class="heart-icon">❤️</span> <span>You have the sweetest vibe</span></div>
+            <div class="reveal-item" onclick="revealText(this)"><span class="heart-icon">❤️</span> <span>You make things feel lighter</span></div>
+            <div class="reveal-item" onclick="revealText(this)"><span class="heart-icon">❤️</span> <span>You are naturally charming</span></div>
+            <div class="reveal-item" onclick="revealText(this)"><span class="heart-icon">❤️</span> <span>You make everything special</span></div>
+        </div>
+        <button id="see-more" class="btn" onclick="showLetter()">See more →</button>
+    </div>
+
+    <div id="screen4" class="screen">
+        <div class="letter-box">
+            <h3 style="margin-top: 0; color: #ff0066;">A little note for you</h3>
+            <p>I just wanted to tell you something... you really are special in a way that's hard to explain.</p>
+            <p>There's a softness in the way you talk, a sweetness in the way you smile, and something genuine about you that just feels good to be around.</p>
+            <p><strong>You'll always be special to me.</strong></p>
+        </div>
+    </div>
+    <footer>
+        call/whatsapp for services 09068622680/09121654830
+    </footer>
+
+    <script>
+        function startMeter() {
+            document.getElementById('screen1').classList.remove('active');
+            document.getElementById('screen2').classList.add('active');
+
+            let bar = document.getElementById('progress-bar');
+            let percentText = document.getElementById('percentage');
+            let warning = document.getElementById('warning');
+            let width = 0;
+
+            let interval = setInterval(() => {
+                if (width >= 120) {
+                    clearInterval(interval);
+                    warning.style.opacity = "1";
+                    setTimeout(() => {
+                        showReveals();
+                    }, 1800);
+                } else {
+                    width++;
+                    // Cap the visual bar at 100%, but keep the number going to 120%
+                    bar.style.width = (width > 100 ? 100 : width) + '%';
+                    percentText.innerText = width + '%';
+                }
+            }, 40);
+        }
+
+        function showReveals() {
+            document.getElementById('screen2').classList.remove('active');
+            document.getElementById('screen3').classList.add('active');
+        }
+
+        let revealedCount = 0;
+        function revealText(element) {
+            if (!element.classList.contains('revealed')) {
+                element.classList.add('revealed');
+                revealedCount++;
+                // Show the "See more" button once all 5 items are clicked
+                if (revealedCount >= 5) {
+                    let btn = document.getElementById('see-more');
+                    btn.style.opacity = "1";
+                    btn.style.pointerEvents = "auto";
+                }
+            }
+        }
+
+        function showLetter() {
+            document.getElementById('screen3').classList.remove('active');
+            document.getElementById('screen4').classList.add('active');
+        }
+    </script>
+</body>
+</html>
